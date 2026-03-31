@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đề test Shopify Theme Developer (Mid+)</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+      :root {
+        --color-text: #1a1a1a;
+        --color-text-secondary: #4a4a4a;
+        --color-border: #e5e5e5;
+        --color-bg: #f8f9fa;
+        --color-accent: #2563eb;
+        --color-warning: #d97706;
+        --color-warning-bg: #fffbeb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--color-text);
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px;
+        background: #fff;
+      }
+
+      h1 {
+        font-size: 24px;
+        font-weight: 700;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 18px;
+        font-weight: 600;
+        margin: 40px 0 12px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid var(--color-accent);
+      }
+      h3 {
+        font-size: 15px;
+        font-weight: 600;
+        margin: 20px 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      ul,
+      ol {
+        margin: 0 0 16px;
+        padding-left: 24px;
+      }
+      li {
+        margin-bottom: 6px;
+      }
+
+      .meta {
+        font-size: 13px;
+        color: var(--color-text-secondary);
+        margin-bottom: 24px;
+        padding: 16px;
+        background: var(--color-bg);
+        border-radius: 8px;
+      }
+      .meta p {
+        margin: 4px 0;
+      }
+
+      .note {
+        padding: 12px 16px;
+        background: #eff6ff;
+        border-left: 4px solid var(--color-accent);
+        border-radius: 0 8px 8px 0;
+        margin: 16px 0;
+        font-size: 13px;
+      }
+
+      .warning {
+        padding: 12px 16px;
+        background: var(--color-warning-bg);
+        border-left: 4px solid var(--color-warning);
+        border-radius: 0 8px 8px 0;
+        margin: 16px 0;
+        font-size: 13px;
+      }
+
+      pre,
+      code {
+        font-family: "SF Mono", "Consolas", "Monaco", monospace;
+        font-size: 13px;
+        background: var(--color-bg);
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+      pre {
+        padding: 16px;
+        overflow-x: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+        white-space: pre-wrap;
+        line-height: 1.5;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 13px;
+      }
+      th,
+      td {
+        border: 1px solid var(--color-border);
+        padding: 10px 12px;
+        text-align: left;
+      }
+      th {
+        background: var(--color-bg);
+        font-weight: 600;
+      }
+
+      .task-header {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin: 40px 0 4px;
+      }
+      .task-header h2 {
+        margin: 0;
+        border: none;
+        padding: 0;
+      }
+      .badge {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 2px 10px;
+        border-radius: 99px;
+        white-space: nowrap;
+      }
+      .badge--time {
+        background: #e0f2fe;
+        color: #0369a1;
+      }
+      .badge--focus {
+        background: #f0fdf4;
+        color: #166534;
+      }
+
+      .divider {
+        border: none;
+        border-top: 1px solid var(--color-border);
+        margin: 32px 0;
+      }
+
+      @media print {
+        body {
+          padding: 24px;
+        }
+        h2 {
+          page-break-after: avoid;
+        }
+        pre {
+          page-break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Đề test tuyển dụng</h1>
+    <p style="font-size: 18px; color: var(--color-text-secondary); margin-bottom: 24px">
+      Vị trí: Shopify Theme Developer
+    </p>
+
+    <div class="meta">
+      <p><strong>Thời hạn:</strong> 48–72 giờ sau khi nhận đề</p>
+      <p><strong>Nộp bài:</strong> GitHub repo (private, invite reviewer) hoặc file ZIP</p>
+    </div>
+
+    <!-- CẤU TRÚC NỘP BÀI -->
+    <h2>Cấu trúc nộp bài</h2>
+
+    <p>
+      Tất cả bài làm trên <strong>Skeleton theme</strong> (<a href="https://github.com/Shopify/skeleton-theme"
+        >github.com/Shopify/skeleton-theme</a
+      >), ngoại trừ bài 1 chỉ sửa file được cung cấp.
+    </p>
+
+    <pre>
+theme/
+├── sections/
+│   ├── buggy-section.liquid        ← Bài 1: file đã sửa
+│   ├── featured-collection.liquid  ← Bài 2
+│   └── filtered-collection.liquid  ← Bài 3
+├── snippets/
+│   └── product-card.liquid         ← Bài 2 (nếu tách snippet)
+└── assets/
+    └── filtered-collection.js      ← Bài 3 (nếu tách JS)
+answers.md                          ← Bài 4 — bắt buộc
+README.md</pre
+    >
+
+    <hr class="divider" />
+
+    <!-- BÀI 1 -->
+    <div class="task-header">
+      <h2>Bài 1: Debug — Tìm và sửa lỗi Liquid</h2>
+    </div>
+
+    <p>
+      File bên dưới là một section Liquid đã được viết nhưng có nhiều lỗi.
+      <strong>Không được biết trước có bao nhiêu lỗi.</strong>
+    </p>
+
+    <p>Yêu cầu:</p>
+    <ol>
+      <li>Copy file vào <code>sections/buggy-section.liquid</code> trong Skeleton theme và sửa tất cả lỗi.</li>
+      <li>
+        Trong <code>answers.md</code>, liệt kê từng lỗi bạn tìm được: lỗi là gì, nằm ở dòng nào, tại sao sai, đã sửa
+        thành gì.
+      </li>
+    </ol>
+
+    <pre>
+{% comment %}
+  Section: Product Highlight
+  Hiển thị một sản phẩm nổi bật kèm danh sách tính năng có thể tùy chỉnh.
+{% endcomment %}
+
+&lt;section class="product-highlight"&gt;
+  &lt;div class="product-highlight__media"&gt;
+    {% if section.settings.image %}
+      &lt;img
+        src="{{ section.settings.image }}"
+        alt="{{ section.settings.image.alt }}"
+        width="800"
+        height="600"
+        loading="lazy"
+      &gt;
+    {% endif %}
+  &lt;/div&gt;
+
+  &lt;div class="product-highlight__content"&gt;
+    &lt;h2&gt;{{ section.settings.title }}&lt;/h2&gt;
+
+    {% if section.settings.product != blank %}
+      &lt;div class="product-highlight__price"&gt;
+        {% if section.settings.product.compare_at_price &gt; section.settings.product.price %}
+          &lt;s&gt;{{ section.settings.product.compare_at_price }}&lt;/s&gt;
+          &lt;span&gt;{{ section.settings.product.price }}&lt;/span&gt;
+        {% else %}
+          &lt;span&gt;{{ section.settings.product.price }}&lt;/span&gt;
+        {% endif %}
+      &lt;/div&gt;
+    {% endif %}
+
+    &lt;ul class="product-highlight__features"&gt;
+      {% for block in section.blocks %}
+        &lt;li&gt;
+          {% include 'icon', icon: block.settings.icon %}
+          {{ block.settings.text }}
+        &lt;/li&gt;
+      {% endfor %}
+    &lt;/ul&gt;
+
+    {% if section.settings.show_button %}
+      &lt;a href="{{ section.settings.button_url }}" class="btn"&gt;
+        {{ section.settings.button_label }}
+      &lt;/a&gt;
+    {% endif %}
+  &lt;/div&gt;
+&lt;/section&gt;
+
+{% schema %}
+{
+  "name": "Product Highlight",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Featured Product" },
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "checkbox", "id": "show_button", "label": "Show button", "default": true },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
+    { "type": "url", "id": "button_url", "label": "Button URL" }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature item",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icon name" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Product Highlight" }]
+}
+{% endschema %}</pre
+    >
+
+    <hr class="divider" />
+
+    <!-- BÀI 2 -->
+    <div class="task-header">
+      <h2>Bài 2: Section "Featured Collection"</h2>
+    </div>
+
+    <p>
+      Tạo <code>sections/featured-collection.liquid</code> trong Skeleton theme — section hiển thị sản phẩm từ một
+      collection, merchant có thể tùy chỉnh hoàn toàn trong theme editor.
+    </p>
+
+    <h3>Yêu cầu chức năng</h3>
+    <ul>
+      <li>Section heading (tùy chỉnh được)</li>
+      <li>Merchant chọn collection qua <code>collection</code> picker</li>
+      <li>Số sản phẩm hiển thị: range 2–8, default 4</li>
+      <li>Option ẩn/hiện sản phẩm sold out</li>
+      <li>Mỗi product card: ảnh, tên (link tới product page), giá, badge "Sale" và "Sold out" khi phù hợp</li>
+      <li>Grid: 4 cột desktop → 2 cột tablet → 1 cột mobile (dùng CSS, không framework)</li>
+    </ul>
+
+    <h3>Yêu cầu Shopify / Liquid</h3>
+    <ul>
+      <li>
+        Ảnh sản phẩm dùng <code>image_url</code> filter với width phù hợp, có <code>loading="lazy"</code>,
+        <code>width</code> và <code>height</code> attribute
+      </li>
+      <li>Giá dùng <code>| money</code> filter; xử lý đúng trường hợp sale (<code>compare_at_price</code>)</li>
+      <li>Xử lý edge case: collection chưa được chọn, collection không có sản phẩm</li>
+      <li>Schema chuẩn: settings đúng type, có <code>preset</code></li>
+      <li>Nếu tách snippet product card: dùng <code>{% render %}</code> đúng cách</li>
+    </ul>
+
+    <h3>Câu hỏi bắt buộc trong answers.md</h3>
+    <p>Giải thích ngắn gọn quyết định của bạn với câu hỏi sau:</p>
+    <p>
+      <em
+        >"Bạn đặt product card vào snippet riêng hay viết trực tiếp trong section? Tại sao? Khi nào thì nên tách, khi
+        nào không cần?"</em
+      >
+    </p>
+
+    <hr class="divider" />
+
+    <!-- BÀI 3 -->
+    <div class="task-header">
+      <h2>Bài 3: Section Rendering API Integration</h2>
+    </div>
+
+    <p>Đây là đoạn JavaScript đã được viết sẵn cho tính năng sort sản phẩm không reload trang:</p>
+
+    <pre>
+// assets/filtered-collection.js
+(function () {
+  const sortSelect = document.querySelector('[data-sort-select]');
+  const productGrid = document.querySelector('[data-product-grid]');
+
+  if (!sortSelect || !productGrid) return;
+
+  sortSelect.addEventListener('change', async function (event) {
+    const sectionId = productGrid.dataset.sectionId;
+    const collectionUrl = productGrid.dataset.collectionUrl;
+    const sortBy = event.target.value;
+
+    productGrid.setAttribute('aria-busy', 'true');
+
+    const url = `${collectionUrl}?section_id=${sectionId}&sort_by=${sortBy}`;
+    const response = await fetch(url);
+    const text = await response.text();
+
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(text, 'text/html');
+    const newGrid = doc.querySelector('[data-product-grid]');
+
+    if (newGrid) {
+      productGrid.innerHTML = newGrid.innerHTML;
+    }
+
+    productGrid.removeAttribute('aria-busy');
+
+    const newUrl = new URL(window.location.href);
+    newUrl.searchParams.set('sort_by', sortBy);
+    history.replaceState({}, '', newUrl.toString());
+  });
+})();</pre
+    >
+
+    <p>Yêu cầu:</p>
+    <ol>
+      <li>
+        Viết <code>sections/filtered-collection.liquid</code> để JS trên hoạt động đúng — đúng data attributes, đúng cấu
+        trúc HTML, đúng cách xử lý <code>sort_by</code> trong Liquid.
+      </li>
+      <li>
+        Section cần: collection picker trong schema, dropdown sort với các option sort phổ biến, grid hiển thị sản phẩm.
+      </li>
+      <li>
+        Trong <code>answers.md</code>, trả lời:
+        <ul>
+          <li>JS đang dùng cơ chế gì của Shopify để fetch section mà không reload trang?</li>
+          <li>Tại sao JS lấy <code>sectionId</code> từ <code>data-section-id</code> thay vì hardcode tên section?</li>
+          <li>
+            Nếu merchant có nhiều <code>filtered-collection</code> section trên cùng một trang, đoạn JS này có vấn đề gì
+            không?
+          </li>
+        </ul>
+      </li>
+    </ol>
+
+    <hr class="divider" />
+
+    <!-- BÀI 4 -->
+    <div class="task-header">
+      <h2>Bài 4: Câu hỏi Platform & Production</h2>
+    </div>
+
+    <p>Trả lời vào <code>answers.md</code>. Trả lời tối thiểu 3 câu hỏi.</p>
+
+    <ol>
+      <li>
+        <strong><code>{% render %}</code> vs <code>{% include %}</code>:</strong>
+        Ngoài việc <code>include</code> đã deprecated, sự khác biệt về <em>scope</em> giữa hai tag này ảnh hưởng thế nào
+        đến cách viết snippet? Cho ví dụ cụ thể một tình huống mà sự khác biệt đó tạo ra bug khó phát hiện.
+      </li>
+      <li>
+        <strong>Metafields:</strong>
+        Merchant muốn mỗi variant của sản phẩm có thể lưu thêm trường "Thành phần" (ingredient list). Viết Liquid code
+        để access và hiển thị metafield đó — giả sử namespace là <code>custom</code>, key là <code>ingredients</code>,
+        type là <code>multi_line_text_field</code>.
+      </li>
+      <li>
+        <strong>Section settings vs Block settings:</strong>
+        Khi thiết kế schema cho một section "Testimonials" (danh sách đánh giá của khách), bạn sẽ đặt những setting nào
+        ở section level và những setting nào ở block level? Lý do?
+      </li>
+      <li>
+        <strong>Performance:</strong>
+        Bạn nhận bàn giao một theme Shopify có điểm PageSpeed 38/100 trên mobile. Liệt kê 5 điểm đầu tiên bạn sẽ kiểm
+        tra — <em>theo thứ tự ưu tiên</em> — và công cụ bạn dùng để xác định từng điểm đó.
+      </li>
+      <li>
+        <strong>Maintain theme thực tế:</strong>
+        Merchant báo: "Sản phẩm đang hiển thị giá sai trên collection page nhưng đúng trên product page." Bạn sẽ debug
+        như thế nào? Kể các bước cụ thể.
+      </li>
+    </ol>
+
+    <hr class="divider" />
+  </body>
+</html>
